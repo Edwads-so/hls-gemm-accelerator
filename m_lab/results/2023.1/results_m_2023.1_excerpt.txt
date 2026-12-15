@@ -1,0 +1,47 @@
+##### m-series under Vitis HLS 2023.1 (runs of 2026-11-20), EXCERPT
+# Transcribed verbatim from the run directory's results_m_2023.1.txt and the
+# per-project sol.log files. Only the summary table, the cosim rows and the
+# key log lines are kept here; the full logs stay on the lab server.
+
+=== Overall (cycles; clock target 10 ns) ===
+ver     latency  cosim(st/avg/total)  interval  est_clk(ns)  DSP  BRAM18K  FF    LUT    URAM
+------  -------  -------------------  --------  -----------  ---  -------  ----  -----  ----
+m0      633928   Pass/765073/765073   633929    7.300        5    12       3803  3836   0
+m1      371803   Pass/371881/371881   371804    7.300        5    18       3904  3905   0
+m2      364634   Pass/364834/364834   364635    7.300        5    18       3928  4179   0
+m3      133155   Pass/133354/133354   133156    8.956        5    18       3991  4453   0
+m4      34855    Pass/35056/35056     34856     7.404        5    18       4092  4491   0
+m5_u16  8229     Pass/8434/8434       8230      10.510       30   46       6955  10184  0
+m5_u2   67620    Pass/67825/67825     67621     9.094        5    18       4239  4882   0
+m5_u4   34854    Pass/35056/35056     34855     9.186        5    22       4765  5393   0
+m5_u8   18470    Pass/18667/18667     18471     9.278        10   30       6047  7213   0
+
+===== Final II (HLS 200-1470), compute loops =====
+prj_m3/sol/sol.log:     Target II = 1, Final II = 4, Depth = 13, loop 'row_col_product'
+prj_m5_u2/sol/sol.log:  Target II = 1, Final II = 4, Depth = 14, loop 'row_kloop_jloop'
+prj_m5_u4/sol/sol.log:  Target II = 1, Final II = 4, Depth = 16, loop 'row_kloop_jloop'
+prj_m5_u8/sol/sol.log:  Target II = 1, Final II = 4, Depth = 16, loop 'row_kloop_jloop'
+prj_m5_u16/sol/sol.log: Target II = 1, Final II = 3, Depth = 14, loop 'row_kloop_jloop'
+
+===== II violations (HLS 200-880) =====
+m3:     dependence (II = 1/2/3, distance = 1, offset = 0) on local variable 'sum'
+m5_u2:  dependence (II = 1, distance = 2, offset = 1) and (II = 2, distance = 2, offset = 1) on array 'c_buffer';
+        then (II = 3, distance = 1, offset = 0) on local variable 'reuse_reg2'
+m5_u4:  same pattern, tool-inserted variable 'reuse_reg14'
+m5_u8:  same pattern, tool-inserted variable 'reuse_reg38'
+m5_u16: (II = 1, distance = 2, offset = 1) and (II = 2, distance = 2, offset = 1) on array 'c_buffer' only
+
+===== Timing =====
+prj_m5_u16/sol/sol.log: WARNING: [HLS 200-871] Estimated clock period (10.510 ns) exceeds the target
+
+===== Float cores (csynth.rpt) =====
+fadd_32ns_32ns_32_5_full_dsp_1   (latency 5)
+fmul_32ns_32ns_32_4_max_dsp_1    (latency 4)
+
+===== Top-level instance table, prj_m5_u2 gemm_csynth.rpt =====
+gemm_Pipeline_load_a           1027
+gemm_Pipeline_load_b           1027
+gemm_Pipeline_init_c           1026
+gemm_Pipeline_row_kloop_jloop  65546
+gemm_Pipeline_store_c          1027
+total latency                  67620   (= 1027 + 65546 + 1027 + 20 -> load_a / load_b / init_c run in parallel)

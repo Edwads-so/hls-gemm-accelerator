@@ -1,0 +1,226 @@
+##### results_m5o.txt
+date: Mon Dec 14 10:06:23 PST 2026   host: <server>   dir: <run-dir>
+tool:
+****** vitis-run v2026.1 (64-bit)
+  **** SW Build 6511674 on 2026-06-16-13:16:19
+  **** HLS Build v2026.1 6493734
+configs: m5o_u2 m5o_u4 m5o_u8 m5o_u16
+BATCH_TIME: m5o_u2 107 s
+BATCH_TIME: m5o_u4 108 s
+BATCH_TIME: m5o_u8 98 s
+BATCH_TIME: m5o_u16 94 s
+BATCH_FAILED: none
+
+===== 1. Summary (csynth.xml + cosim.rpt) =====
+
+=== Overall (cycles; clock target 10 ns) ===
+ver      latency  cosim(st/avg/total)  interval  est_clk(ns)  DSP  BRAM18K  FF     LUT    URAM
+-------  -------  -------------------  --------  -----------  ---  -------  -----  -----  ----
+m5o_u2   18463    Pass/18478/18478     18464     101.281      10   12       3369   5232   0   
+m5o_u4   10271    Pass/10286/10286     10272     101.281      20   18       3923   7043   0   
+m5o_u8   6175     Pass/6190/6190       6176      101.281      40   30       5033   10768  0   
+m5o_u16  4135     Pass/4150/4150       4136      7.300        80   54       11528  16850  0   
+
+===== 2. Final II per pipelined loop (HLS 200-1470) =====
+prj_m5o_u2/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'load_a'
+prj_m5o_u2/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'load_b'
+prj_m5o_u2/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'init_c'
+prj_m5o_u2/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'kloop_row_jloop'
+prj_m5o_u2/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'store_c'
+prj_m5o_u4/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'load_a'
+prj_m5o_u4/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'load_b'
+prj_m5o_u4/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'init_c'
+prj_m5o_u4/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'kloop_row_jloop'
+prj_m5o_u4/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'store_c'
+prj_m5o_u8/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'load_a'
+prj_m5o_u8/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'load_b'
+prj_m5o_u8/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'init_c'
+prj_m5o_u8/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'kloop_row_jloop'
+prj_m5o_u8/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'store_c'
+prj_m5o_u16/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'load_a'
+prj_m5o_u16/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'load_b'
+prj_m5o_u16/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'init_c'
+prj_m5o_u16/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 14, loop 'kloop_row_jloop'
+prj_m5o_u16/sol/sol.log:INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'store_c'
+
+===== 3. II violations (HLS 200-880 dependence / 200-885 memory ports) =====
+
+===== 3b. Timing: est. clock (200-871), unmet paths (200-887), float cores =====
+  (2026.1 lesson: II=1 can be bought with a 1-cycle fadd -> est. clock ~100 ns)
+prj_m5o_u2/sol/sol.log:WARNING: [HLS 200-871] Estimated clock period (101.281 ns) exceeds the target (target clock period: 10.000 ns, clock uncertainty: 2.700 ns, effective delay budget: 7.300 ns).
+  m5o_u2 cores: fadd_32ns_32ns_32_1_full_dsp_1 fadd_32ns_32ns_32_1_full_dsp_1_ fmul_32ns_32ns_32_4_max_dsp_1 fmul_32ns_32ns_32_4_max_dsp_1_ 
+prj_m5o_u4/sol/sol.log:WARNING: [HLS 200-871] Estimated clock period (101.281 ns) exceeds the target (target clock period: 10.000 ns, clock uncertainty: 2.700 ns, effective delay budget: 7.300 ns).
+  m5o_u4 cores: fadd_32ns_32ns_32_1_full_dsp_1 fadd_32ns_32ns_32_1_full_dsp_1_ fmul_32ns_32ns_32_4_max_dsp_1 fmul_32ns_32ns_32_4_max_dsp_1_ 
+prj_m5o_u8/sol/sol.log:WARNING: [HLS 200-871] Estimated clock period (101.281 ns) exceeds the target (target clock period: 10.000 ns, clock uncertainty: 2.700 ns, effective delay budget: 7.300 ns).
+  m5o_u8 cores: fadd_32ns_32ns_32_1_full_dsp_1 fadd_32ns_32ns_32_1_full_dsp_1_ fmul_32ns_32ns_32_4_max_dsp_1 fmul_32ns_32ns_32_4_max_dsp_1_ 
+  m5o_u16 cores: fadd_32ns_32ns_32_5_full_dsp_1 fadd_32ns_32ns_32_5_full_dsp_1_ fmul_32ns_32ns_32_4_max_dsp_1 fmul_32ns_32ns_32_4_max_dsp_1_ 
+
+===== 4. Flatten / burst / widen messages =====
+prj_m5o_u2/sol/sol.log:INFO: [HLS 214-115] Multiple burst reads of length 1024 and bit width 32 in loop 'load_a'(src_m/gemm_m5o_u2.cpp:38:3) has been inferred on bundle 'data0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_bu
+prj_m5o_u2/sol/sol.log:INFO: [HLS 214-115] Multiple burst reads of length 1024 and bit width 32 in loop 'load_b'(src_m/gemm_m5o_u2.cpp:42:3) has been inferred on bundle 'data1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_bu
+prj_m5o_u2/sol/sol.log:INFO: [HLS 214-115] Multiple burst writes of length 1024 and bit width 32 in loop 'store_c'(src_m/gemm_m5o_u2.cpp:69:3) has been inferred on bundle 'data2'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_
+prj_m5o_u2/sol/sol.log:INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+prj_m5o_u4/sol/sol.log:INFO: [HLS 214-115] Multiple burst reads of length 1024 and bit width 32 in loop 'load_a'(src_m/gemm_m5o_u4.cpp:38:3) has been inferred on bundle 'data0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_bu
+prj_m5o_u4/sol/sol.log:INFO: [HLS 214-115] Multiple burst reads of length 1024 and bit width 32 in loop 'load_b'(src_m/gemm_m5o_u4.cpp:42:3) has been inferred on bundle 'data1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_bu
+prj_m5o_u4/sol/sol.log:INFO: [HLS 214-115] Multiple burst writes of length 1024 and bit width 32 in loop 'store_c'(src_m/gemm_m5o_u4.cpp:69:3) has been inferred on bundle 'data2'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_
+prj_m5o_u4/sol/sol.log:INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+prj_m5o_u8/sol/sol.log:INFO: [HLS 214-115] Multiple burst reads of length 1024 and bit width 32 in loop 'load_a'(src_m/gemm_m5o_u8.cpp:38:3) has been inferred on bundle 'data0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_bu
+prj_m5o_u8/sol/sol.log:INFO: [HLS 214-115] Multiple burst reads of length 1024 and bit width 32 in loop 'load_b'(src_m/gemm_m5o_u8.cpp:42:3) has been inferred on bundle 'data1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_bu
+prj_m5o_u8/sol/sol.log:INFO: [HLS 214-115] Multiple burst writes of length 1024 and bit width 32 in loop 'store_c'(src_m/gemm_m5o_u8.cpp:69:3) has been inferred on bundle 'data2'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_
+prj_m5o_u8/sol/sol.log:INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+prj_m5o_u16/sol/sol.log:INFO: [HLS 214-115] Multiple burst reads of length 1024 and bit width 32 in loop 'load_a'(src_m/gemm_m5o_u16.cpp:38:3) has been inferred on bundle 'data0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_
+prj_m5o_u16/sol/sol.log:INFO: [HLS 214-115] Multiple burst reads of length 1024 and bit width 32 in loop 'load_b'(src_m/gemm_m5o_u16.cpp:42:3) has been inferred on bundle 'data1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_
+prj_m5o_u16/sol/sol.log:INFO: [HLS 214-115] Multiple burst writes of length 1024 and bit width 32 in loop 'store_c'(src_m/gemm_m5o_u16.cpp:69:3) has been inferred on bundle 'data2'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_writ
+prj_m5o_u16/sol/sol.log:INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+
+===== 5. M_AXI burst table (csynth.rpt) =====
+--- m5o_u2
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+---------+----------------------------+
+| HW Interface | Direction | Length | Width | Loop    | Loop Location              |
++--------------+-----------+--------+-------+---------+----------------------------+
+| m_axi_data0  | read      | 1024   | 32    | load_a  | src_m/gemm_m5o_u2.cpp:38:3 |
+| m_axi_data1  | read      | 1024   | 32    | load_b  | src_m/gemm_m5o_u2.cpp:42:3 |
+| m_axi_data2  | write     | 1024   | 32    | store_c | src_m/gemm_m5o_u2.cpp:69:3 |
++--------------+-----------+--------+-------+---------+----------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location             | Direction | Burst Status | Length | Loop    | Loop Location              | Resolution | Problem                                                                                                 |
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| m_axi_data0  | a        | src_m/gemm_m5o_u2.cpp:40:19 | read      | Widen Fail   |        | load_a  | src_m/gemm_m5o_u2.cpp:38:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data0  | a        | src_m/gemm_m5o_u2.cpp:40:19 | read      | Inferred     | 1024   | load_a  | src_m/gemm_m5o_u2.cpp:38:3 |            |                                                                                                         |
+| m_axi_data1  | b        | src_m/gemm_m5o_u2.cpp:44:19 | read      | Widen Fail   |        | load_b  | src_m/gemm_m5o_u2.cpp:42:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data1  | b        | src_m/gemm_m5o_u2.cpp:44:19 | read      | Inferred     | 1024   | load_b  | src_m/gemm_m5o_u2.cpp:42:3 |            |                                                                                                         |
+| m_axi_data2  | c        | src_m/gemm_m5o_u2.cpp:71:10 | write     | Widen Fail   |        | store_c | src_m/gemm_m5o_u2.cpp:69:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data2  | c        | src_m/gemm_m5o_u2.cpp:71:10 | write     | Inferred     | 1024   | store_c | src_m/gemm_m5o_u2.cpp:69:3 |            |                                                                                                         |
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+--- m5o_u4
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+---------+----------------------------+
+| HW Interface | Direction | Length | Width | Loop    | Loop Location              |
++--------------+-----------+--------+-------+---------+----------------------------+
+| m_axi_data0  | read      | 1024   | 32    | load_a  | src_m/gemm_m5o_u4.cpp:38:3 |
+| m_axi_data1  | read      | 1024   | 32    | load_b  | src_m/gemm_m5o_u4.cpp:42:3 |
+| m_axi_data2  | write     | 1024   | 32    | store_c | src_m/gemm_m5o_u4.cpp:69:3 |
++--------------+-----------+--------+-------+---------+----------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location             | Direction | Burst Status | Length | Loop    | Loop Location              | Resolution | Problem                                                                                                 |
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| m_axi_data0  | a        | src_m/gemm_m5o_u4.cpp:40:19 | read      | Widen Fail   |        | load_a  | src_m/gemm_m5o_u4.cpp:38:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data0  | a        | src_m/gemm_m5o_u4.cpp:40:19 | read      | Inferred     | 1024   | load_a  | src_m/gemm_m5o_u4.cpp:38:3 |            |                                                                                                         |
+| m_axi_data1  | b        | src_m/gemm_m5o_u4.cpp:44:19 | read      | Widen Fail   |        | load_b  | src_m/gemm_m5o_u4.cpp:42:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data1  | b        | src_m/gemm_m5o_u4.cpp:44:19 | read      | Inferred     | 1024   | load_b  | src_m/gemm_m5o_u4.cpp:42:3 |            |                                                                                                         |
+| m_axi_data2  | c        | src_m/gemm_m5o_u4.cpp:71:10 | write     | Widen Fail   |        | store_c | src_m/gemm_m5o_u4.cpp:69:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data2  | c        | src_m/gemm_m5o_u4.cpp:71:10 | write     | Inferred     | 1024   | store_c | src_m/gemm_m5o_u4.cpp:69:3 |            |                                                                                                         |
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+--- m5o_u8
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+---------+----------------------------+
+| HW Interface | Direction | Length | Width | Loop    | Loop Location              |
++--------------+-----------+--------+-------+---------+----------------------------+
+| m_axi_data0  | read      | 1024   | 32    | load_a  | src_m/gemm_m5o_u8.cpp:38:3 |
+| m_axi_data1  | read      | 1024   | 32    | load_b  | src_m/gemm_m5o_u8.cpp:42:3 |
+| m_axi_data2  | write     | 1024   | 32    | store_c | src_m/gemm_m5o_u8.cpp:69:3 |
++--------------+-----------+--------+-------+---------+----------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location             | Direction | Burst Status | Length | Loop    | Loop Location              | Resolution | Problem                                                                                                 |
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| m_axi_data0  | a        | src_m/gemm_m5o_u8.cpp:40:19 | read      | Widen Fail   |        | load_a  | src_m/gemm_m5o_u8.cpp:38:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data0  | a        | src_m/gemm_m5o_u8.cpp:40:19 | read      | Inferred     | 1024   | load_a  | src_m/gemm_m5o_u8.cpp:38:3 |            |                                                                                                         |
+| m_axi_data1  | b        | src_m/gemm_m5o_u8.cpp:44:19 | read      | Widen Fail   |        | load_b  | src_m/gemm_m5o_u8.cpp:42:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data1  | b        | src_m/gemm_m5o_u8.cpp:44:19 | read      | Inferred     | 1024   | load_b  | src_m/gemm_m5o_u8.cpp:42:3 |            |                                                                                                         |
+| m_axi_data2  | c        | src_m/gemm_m5o_u8.cpp:71:10 | write     | Widen Fail   |        | store_c | src_m/gemm_m5o_u8.cpp:69:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data2  | c        | src_m/gemm_m5o_u8.cpp:71:10 | write     | Inferred     | 1024   | store_c | src_m/gemm_m5o_u8.cpp:69:3 |            |                                                                                                         |
++--------------+----------+-----------------------------+-----------+--------------+--------+---------+----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+--- m5o_u16
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+---------+-----------------------------+
+| HW Interface | Direction | Length | Width | Loop    | Loop Location               |
++--------------+-----------+--------+-------+---------+-----------------------------+
+| m_axi_data0  | read      | 1024   | 32    | load_a  | src_m/gemm_m5o_u16.cpp:38:3 |
+| m_axi_data1  | read      | 1024   | 32    | load_b  | src_m/gemm_m5o_u16.cpp:42:3 |
+| m_axi_data2  | write     | 1024   | 32    | store_c | src_m/gemm_m5o_u16.cpp:69:3 |
++--------------+-----------+--------+-------+---------+-----------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+------------------------------+-----------+--------------+--------+---------+-----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location              | Direction | Burst Status | Length | Loop    | Loop Location               | Resolution | Problem                                                                                                 |
++--------------+----------+------------------------------+-----------+--------------+--------+---------+-----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| m_axi_data0  | a        | src_m/gemm_m5o_u16.cpp:40:19 | read      | Widen Fail   |        | load_a  | src_m/gemm_m5o_u16.cpp:38:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data0  | a        | src_m/gemm_m5o_u16.cpp:40:19 | read      | Inferred     | 1024   | load_a  | src_m/gemm_m5o_u16.cpp:38:3 |            |                                                                                                         |
+| m_axi_data1  | b        | src_m/gemm_m5o_u16.cpp:44:19 | read      | Widen Fail   |        | load_b  | src_m/gemm_m5o_u16.cpp:42:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data1  | b        | src_m/gemm_m5o_u16.cpp:44:19 | read      | Inferred     | 1024   | load_b  | src_m/gemm_m5o_u16.cpp:42:3 |            |                                                                                                         |
+| m_axi_data2  | c        | src_m/gemm_m5o_u16.cpp:71:10 | write     | Widen Fail   |        | store_c | src_m/gemm_m5o_u16.cpp:69:3 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_data2  | c        | src_m/gemm_m5o_u16.cpp:71:10 | write     | Inferred     | 1024   | store_c | src_m/gemm_m5o_u16.cpp:69:3 |            |                                                                                                         |
++--------------+----------+------------------------------+-----------+--------------+--------+---------+-----------------------------+------------+---------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+===== 6. cosim: report row vs. TESTBENCH verdict =====
+  (2026.1 lesson: cosim.rpt said Pass while the testbench printed FAIL;
+   the verdict that counts is the testbench line of the cosim run = last PASS/FAIL)
+  m5o_u2     rpt=Pass  tb=PASS
+  m5o_u4     rpt=Pass  tb=PASS
+  m5o_u8     rpt=Pass  tb=PASS
+  m5o_u16    rpt=Pass  tb=PASS
+prj_m5o_u2/sol/sim/report/gemm_cosim.rpt:|   Verilog|      Pass|          18478|          18478|          18478|             NA|             NA|             NA|                 18478|
+prj_m5o_u4/sol/sim/report/gemm_cosim.rpt:|   Verilog|      Pass|          10286|          10286|          10286|             NA|             NA|             NA|                 10286|
+prj_m5o_u8/sol/sim/report/gemm_cosim.rpt:|   Verilog|      Pass|           6190|           6190|           6190|             NA|             NA|             NA|                  6190|
+prj_m5o_u16/sol/sim/report/gemm_cosim.rpt:|   Verilog|      Pass|           4150|           4150|           4150|             NA|             NA|             NA|                  4150|
+
+===== 7. Testbench output + errors (csim and cosim) =====
+--- m5o_u2
+max abs difference = 0
+PASS
+max abs difference = 0
+PASS
+max abs difference = 0
+PASS
+--- m5o_u4
+max abs difference = 0
+PASS
+max abs difference = 0
+PASS
+max abs difference = 0
+PASS
+--- m5o_u8
+max abs difference = 0
+PASS
+max abs difference = 0
+PASS
+max abs difference = 0
+PASS
+--- m5o_u16
+max abs difference = 0
+PASS
+max abs difference = 0
+PASS
+max abs difference = 0
+PASS
